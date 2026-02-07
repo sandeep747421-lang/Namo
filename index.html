@@ -1,0 +1,246 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Will You Be My Valentine?</title>
+
+<style>
+* { box-sizing: border-box; }
+
+body {
+    margin: 0;
+    height: 100vh;
+    overflow: hidden;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    background: radial-gradient(circle, #ffd1dc, #ff9a9e);
+    font-family: Arial, sans-serif;
+}
+
+/* 🌹 BACKGROUND ROSES */
+#rose-bg {
+    position: fixed;
+    inset: 0;
+    z-index: 0;
+    pointer-events: none;
+}
+
+/* 3D Rotating Center Rose */
+#center-rose {
+    position: fixed;
+    width: 150px;
+    height: 150px;
+    background-image: url("https://upload.wikimedia.org/wikipedia/commons/thumb/f/f6/Rose_icon.svg/512px-Rose_icon.svg.png");
+    background-size: contain;
+    background-repeat: no-repeat;
+    top: 50%;
+    left: 50%;
+    margin-left: -75px;
+    margin-top: -75px;
+    z-index: 1;
+    animation: rotateRose 20s linear infinite;
+    opacity: 0.8;
+}
+
+@keyframes rotateRose {
+    from { transform: translate(-50%, -50%) rotateY(0deg); }
+    to { transform: translate(-50%, -50%) rotateY(360deg); }
+}
+
+.container {
+    text-align: center;
+    z-index: 2;
+}
+
+h1 {
+    color: #b71c1c;
+    font-size: 2.6em;
+}
+
+.buttons {
+    margin-top: 20px;
+}
+
+button {
+    font-size: 1.4em;
+    padding: 12px 24px;
+    border: none;
+    border-radius: 12px;
+    cursor: pointer;
+}
+
+.yes-button {
+    background: #2e7d32;
+    color: white;
+    margin-right: 10px;
+}
+
+.no-button {
+    background: #c62828;
+    color: white;
+}
+
+img {
+    margin-top: 20px;
+    max-width: 90%;
+    border-radius: 12px;
+}
+
+#yesPage {
+    display: none;
+}
+
+/* 🌹 ROSE STYLE */
+.rose {
+    position: absolute;
+    top: -60px;
+    background-image: url("https://upload.wikimedia.org/wikipedia/commons/thumb/f/f6/Rose_icon.svg/512px-Rose_icon.svg.png");
+    background-size: contain;
+    background-repeat: no-repeat;
+    animation-name: fall;
+    animation-timing-function: linear;
+    animation-iteration-count: infinite;
+    opacity: 0.7;
+}
+
+@keyframes fall {
+    from { transform: translateY(-80px) rotate(0deg); }
+    to { transform: translateY(120vh) rotate(360deg); }
+}
+
+/* 💌 Typing Text Animation on Yes Page */
+#yesText {
+    display: inline-block;
+    overflow: hidden;
+    white-space: nowrap;
+    border-right: .15em solid #b71c1c;
+    animation: typing 4s steps(30, end), blink 0.75s step-end infinite;
+}
+
+@keyframes typing {
+    from { width: 0 }
+    to { width: 100% }
+}
+
+@keyframes blink {
+    from, to { border-color: transparent }
+    50% { border-color: #b71c1c; }
+}
+
+/* WhatsApp Share Button */
+#share-btn {
+    display: inline-block;
+    margin-top: 20px;
+    background-color: #25D366;
+    color: white;
+    padding: 12px 25px;
+    font-size: 1.3em;
+    border-radius: 10px;
+    text-decoration: none;
+    transition: 0.3s;
+}
+
+#share-btn:hover {
+    background-color: #128C7E;
+}
+</style>
+</head>
+
+<body>
+
+<!-- 🌹 BACKGROUND ROSES -->
+<div id="rose-bg"></div>
+
+<!-- 3D CENTER ROSE -->
+<div id="center-rose"></div>
+
+<!-- 🎵 BACKGROUND MUSIC -->
+<audio id="music" loop>
+    <source src="https://cdn.pixabay.com/audio/2023/03/14/audio_52f66c6b9e.mp3">
+</audio>
+
+<!-- 💖 MAIN PAGE -->
+<div class="container" id="mainPage">
+    <h1>Will you be my Valentine, Namo?</h1>
+
+    <div class="buttons">
+        <button class="yes-button" onclick="yesClick()">Yes</button>
+        <button class="no-button" onclick="noClick()">No</button>
+    </div>
+
+    <img src="https://media1.giphy.com/media/v1.Y2lkPTc5MGI3NjExbW5lenZyZHI5OXM2eW95b3pmMG40cWVrMDhtNjVuM3A4dGNxa2g2dSZlcD12MV9pbnRlcm5hbF9naWZfYnlfaWQmY3Q9cw/VM1fcpu2bKs1e2Kdbj/giphy.gif">
+</div>
+
+<!-- 💘 YES PAGE -->
+<div class="container" id="yesPage">
+    <h1 id="yesText">I Love You Namo 💖</h1>
+    <img src="https://media4.giphy.com/media/v1.Y2lkPTc5MGI3NjExMmo3c3l5ODh3ZGN6NHhhaDE2Mjg1ZjkwOXczdDFxbWM3dTBtaW9zaiZlcD12MV9pbnRlcm5hbF9naWZfYnlfaWQmY3Q9cw/9XY4f3FgFTT4QlaYqa/giphy.gif">
+
+    <br>
+    <a id="share-btn" href="https://api.whatsapp.com/send?text=I%20Love%20You%20Namo%20💖%20Check%20this%20Valentine%20page!" target="_blank">
+        Share on WhatsApp
+    </a>
+</div>
+
+<script>
+/* 📱 Fullscreen + Music */
+document.body.addEventListener("click", () => {
+    document.documentElement.requestFullscreen?.();
+    document.getElementById("music").play();
+}, { once: true });
+
+/* ❌ NO BUTTON */
+const messages = [
+    "Are you sure?",
+    "Think again...",
+    "Pleaseee",
+    "Don’t break my heart",
+    "I’ll be sad...",
+    "Very sad...",
+    "Okay fine...",
+    "Just say YES ❤️"
+];
+let i = 0;
+
+function noClick() {
+    const noBtn = document.querySelector(".no-button");
+    const yesBtn = document.querySelector(".yes-button");
+
+    noBtn.textContent = messages[i];
+    i = (i + 1) % messages.length;
+
+    let size = parseFloat(getComputedStyle(yesBtn).fontSize);
+    yesBtn.style.fontSize = size * 1.3 + "px";
+}
+
+/* ✅ YES BUTTON */
+function yesClick() {
+    document.getElementById("mainPage").style.display = "none";
+    document.getElementById("yesPage").style.display = "block";
+}
+
+/* 🌹 BACKGROUND ROSES GENERATOR */
+const bg = document.getElementById("rose-bg");
+
+function createBackgroundRose() {
+    const rose = document.createElement("div");
+    rose.className = "rose";
+
+    const size = Math.random() * 30 + 20; 
+    rose.style.width = size + "px";
+    rose.style.height = size + "px";
+
+    rose.style.left = Math.random() * window.innerWidth + "px";
+    rose.style.animationDuration = (6 + Math.random() * 6) + "s";
+
+    bg.appendChild(rose);
+    setTimeout(() => rose.remove(), 12000);
+}
+
+setInterval(createBackgroundRose, 300);
+</script>
+
+</body>
+</html>
